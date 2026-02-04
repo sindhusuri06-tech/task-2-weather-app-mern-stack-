@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #e3f2fd;
+      text-align: center;
+      padding: 50px;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px;
+    }
+
+    #result {
+      margin-top: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Weather Application</h2>
+
+<input id="city" placeholder="Enter City" />
+<button onclick="getWeather()">Search</button>
+
+<div id="result"></div>
+
+<script>
+  async function getWeather() {
+
+    let city = document.getElementById("city").value;
+
+    if (city === "") {
+      alert("Enter city name");
+      return;
+    }
+
+    const res = await fetch(`/weather/${city}`);
+    const data = await res.json();
+
+    if (data.error) {
+      document.getElementById("result").innerHTML =
+        "<p>City not found</p>";
+      return;
+    }
+
+    document.getElementById("result").innerHTML = `
+      <h3>${data.name}</h3>
+      <p>Temperature: ${data.main.temp} °C</p>
+      <p>Humidity: ${data.main.humidity}%</p>
+      <p>Weather: ${data.weather[0].description}</p>
+    `;
+  }
+</script>
+
+</body>
+</html>
